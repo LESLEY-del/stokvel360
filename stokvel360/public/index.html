@@ -1,1 +1,1034 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stokvel360</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><header><img src="/favicon.svg" alt=""> Stokvel360 <button id="logout" hidden>Sign out</button></header><main><section id="welcome"><small>COMMUNITY • TRUST • ACCOUNTABILITY</small><h1>Every member. Every contribution. Every record.</h1><p>Manage your stokvel cash contributions in one secure place.</p><form id="login"><h2>Sign in</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form><form id="register"><h2>Create account</h2><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="8" placeholder="Password (8+ characters)" required><button>Register</button></form></section><section id="dashboard" hidden><h1>My stokvels</h1><p id="identity"></p><form id="create"><h2>Register a stokvel</h2><input name="name" placeholder="Stokvel name" required><select name="category"><option>Funeral</option><option>Party</option><option>Celebration</option><option>Savings</option><option>Grocery</option><option>Other</option></select><button>Create stokvel</button></form><div id="groups"></div><div id="detail"></div><h2>Notifications</h2><div id="notices"></div></section><p id="status" role="status"></p></main><script src="/app.js" defer></script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#047857">
+
+    <meta name="description"
+          content="Stokvel360 helps South African communities manage stokvel memberships, cash contributions and payment records.">
+
+    <title>Stokvel360 | Together We Grow</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- WEBSITE HEADER -->
+
+    <header class="site-header">
+
+        <a href="/" class="brand">
+            <img src="/favicon.svg" alt="Stokvel360">
+            <span>Stokvel<strong>360</strong></span>
+        </a>
+
+        <nav id="publicNav">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+
+            <button type="button" data-view="login">
+                Sign in
+            </button>
+
+            <button type="button"
+                    class="primary-btn"
+                    data-view="register">
+                Get started
+            </button>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- GLOBAL MESSAGES -->
+
+        <div id="message"
+             class="message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <!-- PUBLIC HOMEPAGE -->
+
+        <section id="home" class="view">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <span class="badge">
+                        Built for South African communities
+                    </span>
+
+                    <h1>
+                        Stronger communities.
+                        <span>Smarter stokvels.</span>
+                    </h1>
+
+                    <p>
+                        Manage your stokvel members, cash contributions,
+                        funeral collections and community events
+                        from one secure platform.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <button type="button"
+                                class="primary-btn"
+                                data-view="register">
+                            Create your account
+                        </button>
+
+                        <button type="button"
+                                class="secondary-btn"
+                                data-view="login">
+                            Sign in
+                        </button>
+
+                    </div>
+
+                    <p class="small-text">
+                        Cash contributions. Digital records.
+                        No online payment processing.
+                    </p>
+
+                </div>
+
+                <div class="hero-preview">
+
+                    <span class="badge">Example contribution register</span>
+
+                    <h2>Community Funeral Stokvel</h2>
+
+                    <div class="preview-stats">
+
+                        <div>
+                            <span>Cash recorded</span>
+                            <strong>R8,500</strong>
+                        </div>
+
+                        <div>
+                            <span>Outstanding</span>
+                            <strong>R1,500</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                    <p>85% of contributions recorded</p>
+
+                    <div class="preview-member">
+                        <span>Thabo Mashaba</span>
+                        <span class="status paid">Paid</span>
+                    </div>
+
+                    <div class="preview-member">
+                        <span>Mary Baloyi</span>
+                        <span class="status partial">Partial</span>
+                    </div>
+
+                    <div class="preview-member">
+                        <span>John Maluleke</span>
+                        <span class="status unpaid">Unpaid</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FEATURES -->
+
+            <section id="features" class="content-section">
+
+                <span class="eyebrow">OUR FEATURES</span>
+
+                <h2>Everything your stokvel needs</h2>
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+                        <span class="feature-icon">👥</span>
+                        <h3>Member management</h3>
+                        <p>
+                            Invite registered members and manage
+                            your community in one place.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-icon">💵</span>
+                        <h3>Cash contribution records</h3>
+                        <p>
+                            Record cash received, partial payments
+                            and outstanding balances.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-icon">📅</span>
+                        <h3>Contribution events</h3>
+                        <p>
+                            Organise funerals, celebrations,
+                            savings and community collections.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-icon">🔐</span>
+                        <h3>Temporary administrators</h3>
+                        <p>
+                            Assign trusted members to manage
+                            collections for specific events.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-icon">🔔</span>
+                        <h3>Notifications</h3>
+                        <p>
+                            Keep members informed about
+                            their contribution records.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-icon">📊</span>
+                        <h3>Payment tracking</h3>
+                        <p>
+                            See recorded contributions,
+                            unpaid amounts and outstanding balances.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- HOW IT WORKS -->
+
+            <section id="how-it-works" class="content-section">
+
+                <span class="eyebrow">GETTING STARTED</span>
+
+                <h2>How Stokvel360 works</h2>
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+                        <span class="step-number">01</span>
+                        <h3>Create an account</h3>
+                        <p>
+                            Register, verify your email and
+                            complete your personal profile.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="step-number">02</span>
+                        <h3>Register your stokvel</h3>
+                        <p>
+                            Choose your category and invite
+                            registered community members.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="step-number">03</span>
+                        <h3>Manage contributions</h3>
+                        <p>
+                            Create events and record the cash
+                            received from each member.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- LOGIN PAGE -->
+
+        <section id="login" class="view auth-view" hidden>
+
+            <div class="auth-card">
+
+                <button type="button"
+                        class="back-btn"
+                        data-view="home">
+                    ← Back to home
+                </button>
+
+                <img src="/favicon.svg"
+                     class="auth-logo"
+                     alt="Stokvel360">
+
+                <h1>Welcome back</h1>
+
+                <p>Sign in to manage your stokvels.</p>
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">
+                        Email address
+                    </label>
+
+                    <input id="loginEmail"
+                           name="email"
+                           type="email"
+                           autocomplete="email"
+                           placeholder="Enter your email"
+                           required>
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input id="loginPassword"
+                           name="password"
+                           type="password"
+                           autocomplete="current-password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <button type="submit"
+                            class="primary-btn full-width">
+                        Sign in
+                    </button>
+
+                </form>
+
+                <p>
+                    Haven't verified your email?
+
+                    <button type="button"
+                            class="text-btn"
+                            data-view="verification">
+                        Resend verification
+                    </button>
+                </p>
+
+                <p>
+                    Don't have an account?
+
+                    <button type="button"
+                            class="text-btn"
+                            data-view="register">
+                        Register here
+                    </button>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- REGISTRATION PAGE -->
+
+        <section id="register" class="view auth-view" hidden>
+
+            <div class="auth-card">
+
+                <button type="button"
+                        class="back-btn"
+                        data-view="home">
+                    ← Back to home
+                </button>
+
+                <img src="/favicon.svg"
+                     class="auth-logo"
+                     alt="Stokvel360">
+
+                <h1>Create your account</h1>
+
+                <p>Join the Stokvel360 community.</p>
+
+                <form id="registerForm">
+
+                    <label for="registerName">Full name</label>
+
+                    <input id="registerName"
+                           name="name"
+                           type="text"
+                           autocomplete="name"
+                           maxlength="150"
+                           placeholder="Enter your full name"
+                           required>
+
+                    <label for="registerEmail">Email address</label>
+
+                    <input id="registerEmail"
+                           name="email"
+                           type="email"
+                           autocomplete="email"
+                           placeholder="Enter your email"
+                           required>
+
+                    <label for="registerPassword">Password</label>
+
+                    <input id="registerPassword"
+                           name="password"
+                           type="password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           placeholder="Minimum 8 characters"
+                           required>
+
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
+
+                    <input id="confirmPassword"
+                           name="confirm_password"
+                           type="password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           placeholder="Repeat your password"
+                           required>
+
+                    <button type="submit"
+                            class="primary-btn full-width">
+                        Create account
+                    </button>
+
+                </form>
+
+                <p>
+                    Already registered?
+
+                    <button type="button"
+                            class="text-btn"
+                            data-view="login">
+                        Sign in
+                    </button>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- EMAIL VERIFICATION -->
+
+        <section id="verification" class="view auth-view" hidden>
+
+            <div class="auth-card">
+
+                <div class="verification-icon">✉</div>
+
+                <h1>Verify your email</h1>
+
+                <p>
+                    Check your email inbox for a verification
+                    link from Stokvel360.
+                </p>
+
+                <p>
+                    Click the link to verify your account.
+                    Once verified, return here and sign in.
+                </p>
+
+                <p>
+                    If you cannot find the email,
+                    check your spam or junk folder.
+                </p>
+
+                <form id="resendForm">
+
+                    <label for="verificationEmail">
+                        Email address
+                    </label>
+
+                    <input id="verificationEmail"
+                           name="email"
+                           type="email"
+                           required>
+
+                    <button type="submit"
+                            class="secondary-btn full-width">
+                        Resend verification email
+                    </button>
+
+                </form>
+
+                <button type="button"
+                        class="primary-btn full-width"
+                        data-view="login">
+                    Return to sign in
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- COMPULSORY PROFILE COMPLETION -->
+
+        <section id="completeProfile" class="view auth-view" hidden>
+
+            <div class="auth-card wide-card">
+
+                <span class="badge">
+                    Account setup
+                </span>
+
+                <h1>Complete your profile</h1>
+
+                <p>
+                    Complete your personal information before
+                    joining or creating a stokvel.
+                </p>
+
+                <form id="profileForm">
+
+                    <h3>Personal information</h3>
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="firstName">First name</label>
+
+                            <input id="firstName"
+                                   name="first_name"
+                                   type="text"
+                                   autocomplete="given-name"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="surname">Surname</label>
+
+                            <input id="surname"
+                                   name="surname"
+                                   type="text"
+                                   autocomplete="family-name"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="phone">Phone number</label>
+
+                            <input id="phone"
+                                   name="phone"
+                                   type="tel"
+                                   autocomplete="tel"
+                                   placeholder="0712345678"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <h3>Residential information</h3>
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="houseNumber">
+                                House / stand number
+                            </label>
+
+                            <input id="houseNumber"
+                                   name="house_number"
+                                   type="text"
+                                   maxlength="150"
+                                   placeholder="e.g. 125A"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="village">
+                                Village / Township
+                            </label>
+
+                            <input id="village"
+                                   name="village"
+                                   type="text"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="section">
+                                Section / Extension (optional)
+                            </label>
+
+                            <input id="section"
+                                   name="section"
+                                   type="text"
+                                   maxlength="150">
+                        </div>
+
+                        <div>
+                            <label for="town">
+                                Town / Municipality
+                            </label>
+
+                            <input id="town"
+                                   name="town"
+                                   type="text"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="province">Province</label>
+
+                            <select id="province"
+                                    name="province"
+                                    required>
+
+                                <option value="">
+                                    Select province
+                                </option>
+
+                                <option>Limpopo</option>
+                                <option>Gauteng</option>
+                                <option>Mpumalanga</option>
+                                <option>North West</option>
+                                <option>Free State</option>
+                                <option>KwaZulu-Natal</option>
+                                <option>Eastern Cape</option>
+                                <option>Western Cape</option>
+                                <option>Northern Cape</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="privacy-notice">
+
+                        <h3>Your information</h3>
+
+                        <p>
+                            Your residential information is
+                            collected for membership identification.
+                            It is not intended for public display.
+                        </p>
+
+                    </div>
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox"
+                               id="termsAccepted"
+                               name="terms_accepted"
+                               required>
+
+                        I accept the
+                        <a href="/terms.html" target="_blank"
+                           rel="noopener">Terms and Conditions</a>
+                        and
+                        <a href="/privacy.html" target="_blank"
+                           rel="noopener">Privacy Policy</a>.
+
+                    </label>
+
+                    <button type="submit"
+                            class="primary-btn full-width">
+                        Complete registration
+                    </button>
+
+                </form>
+
+                <button type="button"
+                        class="text-btn"
+                        data-action="logout">
+                    Sign out
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="view dashboard" hidden>
+
+            <aside class="sidebar" id="sidebar">
+
+                <a href="/" class="brand">
+                    <img src="/favicon.svg" alt="Stokvel360">
+                    <span>Stokvel360</span>
+                </a>
+
+                <div class="sidebar-profile">
+
+                    <div class="avatar" id="profileInitials">
+                        S
+                    </div>
+
+                    <strong id="sidebarName">Member</strong>
+
+                    <small id="sidebarMemberNumber"></small>
+
+                </div>
+
+                <nav class="dashboard-nav">
+
+                    <button data-panel="overview">
+                        Overview
+                    </button>
+
+                    <button data-panel="myStokvels">
+                        My Stokvels
+                    </button>
+
+                    <button data-panel="createStokvel">
+                        Create Stokvel
+                    </button>
+
+                    <button data-panel="invitations">
+                        Invitations
+                    </button>
+
+                    <button data-panel="notifications">
+                        Notifications
+                        <span id="notificationCount">0</span>
+                    </button>
+
+                    <button data-panel="myProfile">
+                        My Profile
+                    </button>
+
+                    <button data-action="logout">
+                        Sign out
+                    </button>
+
+                </nav>
+
+            </aside>
+
+            <div class="dashboard-main">
+
+                <header class="dashboard-header">
+
+                    <button id="menuToggle"
+                            type="button"
+                            aria-label="Toggle navigation">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h2>Stokvel360</h2>
+                        <p>Your community, connected.</p>
+                    </div>
+
+                    <button type="button"
+                            data-panel="notifications"
+                            aria-label="Notifications">
+                        🔔
+                    </button>
+
+                </header>
+
+                <!-- OVERVIEW -->
+
+                <section id="overview" class="panel">
+
+                    <h1>
+                        Welcome, <span id="welcomeName">Member</span>
+                    </h1>
+
+                    <p>Manage your stokvels and contributions.</p>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <span>My stokvels</span>
+                            <strong id="totalStokvels">0</strong>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Pending invitations</span>
+                            <strong id="totalInvitations">0</strong>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Notifications</span>
+                            <strong id="totalNotifications">0</strong>
+                        </article>
+
+                    </div>
+
+                    <div class="card">
+
+                        <h2>Your membership number</h2>
+
+                        <p id="membershipNumber"></p>
+
+                        <button type="button"
+                                data-action="copy-membership">
+                            Copy membership number
+                        </button>
+
+                    </div>
+
+                    <div class="card">
+
+                        <h2>Recent notifications</h2>
+
+                        <div id="recentNotifications"></div>
+
+                    </div>
+
+                </section>
+
+                <!-- MY STOKVELS -->
+
+                <section id="myStokvels" class="panel" hidden>
+
+                    <h1>My Stokvels</h1>
+
+                    <button type="button"
+                            class="primary-btn"
+                            data-panel="createStokvel">
+                        + Create Stokvel
+                    </button>
+
+                    <div id="stokvelList" class="card-grid"></div>
+
+                </section>
+
+                <!-- CREATE STOKVEL -->
+
+                <section id="createStokvel" class="panel" hidden>
+
+                    <button type="button"
+                            data-panel="myStokvels"
+                            class="back-btn">
+                        ← Back
+                    </button>
+
+                    <h1>Register a stokvel</h1>
+
+                    <div class="card">
+
+                        <form id="createStokvelForm">
+
+                            <label for="stokvelName">
+                                Stokvel name
+                            </label>
+
+                            <input id="stokvelName"
+                                   name="name"
+                                   type="text"
+                                   maxlength="150"
+                                   required>
+
+                            <label for="stokvelCategory">
+                                Stokvel category
+                            </label>
+
+                            <select id="stokvelCategory"
+                                    name="category"
+                                    required>
+
+                                <option value="">Select category</option>
+                                <option>Funeral</option>
+                                <option>Party</option>
+                                <option>Celebration</option>
+                                <option>Savings</option>
+                                <option>Grocery</option>
+                                <option>Community</option>
+                                <option>Other</option>
+
+                            </select>
+
+                            <button type="submit"
+                                    class="primary-btn">
+                                Register stokvel
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+                <!-- STOKVEL DETAILS -->
+
+                <section id="stokvelDetails" class="panel" hidden>
+
+                    <button type="button"
+                            class="back-btn"
+                            data-panel="myStokvels">
+                        ← Back to my stokvels
+                    </button>
+
+                    <h1 id="groupName"></h1>
+
+                    <p id="groupCategory"></p>
+
+                    <div id="ownerActions" hidden>
+
+                        <div class="card">
+
+                            <h2>Invite a member</h2>
+
+                            <form id="inviteForm">
+
+                                <label for="inviteMemberNumber">
+                                    Membership number
+                                </label>
+
+                                <input id="inviteMemberNumber"
+                                       name="membership_number"
+                                       placeholder="STK360-100001"
+                                       required>
+
+                                <button type="submit"
+                                        class="primary-btn">
+                                    Find member
+                                </button>
+
+                            </form>
+
+                            <div id="memberSearchResult"></div>
+
+                        </div>
+
+                        <div class="card">
+
+                            <h2>Create contribution event</h2>
+
+                            <form id="eventForm">
+
+                                <label for="eventName">
+                                    Event name
+                                </label>
+
+                                <input id="eventName"
+                                       name="name"
+                                       placeholder="Mashaba Funeral"
+                                       required>
+
+                                <label for="eventAmount">
+                                    Contribution per member (R)
+                                </label>
+
+                                <input id="eventAmount"
+                                       name="amount"
+                                       type="number"
+                                       min="0.01"
+                                       step="0.01"
+                                       required>
+
+                                <label for="eventDeadline">
+                                    Payment deadline
+                                </label>
+
+                                <input id="eventDeadline"
+                                       name="deadline"
+                                       type="datetime-local"
+                                       required>
+
+                                <button type="submit"
+                                        class="primary-btn">
+                                    Create event
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <h2>Contribution events</h2>
+
+                    <div id="eventList"></div>
+
+                </section>
+
+                <!-- INVITATIONS -->
+
+                <section id="invitations" class="panel" hidden>
+
+                    <h1>Membership invitations</h1>
+
+                    <div id="invitationList"></div>
+
+                </section>
+
+                <!-- NOTIFICATIONS -->
+
+                <section id="notifications" class="panel" hidden>
+
+                    <h1>Notifications</h1>
+
+                    <div id="notificationList"></div>
+
+                </section>
+
+                <!-- PROFILE -->
+
+                <section id="myProfile" class="panel" hidden>
+
+                    <h1>My profile</h1>
+
+                    <div class="card" id="profileDetails"></div>
+
+                    <button type="button"
+                            class="primary-btn"
+                            data-action="edit-profile">
+                        Edit profile
+                    </button>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer id="siteFooter" class="site-footer">
+
+        <div class="footer-brand">
+
+            <img src="/favicon.svg" alt="Stokvel360">
+
+            <h2>Stokvel360</h2>
+
+            <p>
+                Every member. Every contribution. Every record.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="/terms.html">Terms and Conditions</a>
+            <a href="/privacy.html">Privacy Policy</a>
+
+        </div>
+
+        <p>
+            © 2026 Stokvel360. All rights reserved.
+        </p>
+
+        <small>
+            Proudly built for South African communities.
+        </small>
+
+    </footer>
+
+</body>
+</html>
