@@ -1,0 +1,1 @@
+{"name":"stokvel360","version":"1.0.0","type":"module","scripts":{"start":"node server.js"},"engines":{"node":">=22"},"dependencies":{"express":"^5.1.0","@supabase/supabase-js":"^2.49.4","dotenv":"^16.5.0","helmet":"^8.1.0","express-rate-limit":"^7.5.0"}}
